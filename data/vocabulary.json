@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "id": "taiou-handle",
+      "term": "対応",
+      "reading": "たいおう",
+      "sinoVietnamese": "Đối ứng",
+      "meaningVi": "Xử lý, ứng phó",
+      "partOfSpeech": "Danh từ, động từ với する",
+      "departmentIds": ["ems", "om"],
+      "topicIds": ["workplace-communication", "engineering"],
+      "difficulty": "intermediate",
+      "priority": "high",
+      "examples": [
+        { "ja": "この件は私が対応します。", "vi": "Việc này tôi sẽ xử lý." }
+      ],
+      "sourceRefs": [{ "kind": "sample", "label": "Ví dụ tự soạn" }]
+    },
+    {
+      "id": "kakunin-confirm",
+      "term": "確認",
+      "reading": "かくにん",
+      "sinoVietnamese": "Xác nhận",
+      "meaningVi": "Xác nhận, kiểm tra lại",
+      "topicIds": ["workplace-communication", "business"],
+      "examples": [
+        { "ja": "資料の内容を確認してください。", "vi": "Vui lòng kiểm tra nội dung tài liệu." }
+      ]
+    },
+    {
+      "id": "kyouyuu-share",
+      "term": "共有",
+      "reading": "きょうゆう",
+      "sinoVietnamese": "Cộng hữu",
+      "meaningVi": "Chia sẻ, dùng chung",
+      "topicIds": ["meetings", "engineering"],
+      "examples": [
+        { "ja": "会議の資料を共有します。", "vi": "Tôi sẽ chia sẻ tài liệu cuộc họp." }
+      ]
+    },
+    {
+      "id": "meeting-work",
+      "term": "ミーティング",
+      "reading": "みーてぃんぐ",
+      "sinoVietnamese": null,
+      "meaningVi": "Cuộc họp",
+      "topicIds": ["meetings"],
+      "examples": [
+        { "ja": "午後にミーティングがあります。", "vi": "Buổi chiều có một cuộc họp." }
+      ]
+    }
+  ]
+}
