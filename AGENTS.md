@@ -1,0 +1,31 @@
+# Shirokuma Tango
+
+Đọc [kế hoạch triển khai đã duyệt](docs/implementation-plan.md) trước khi thay đổi phạm vi hoặc mô hình dữ liệu.
+
+## Kiến trúc
+
+- `src/app/` chứa router, bố cục toàn cục, cấu hình điều hướng và trạng thái giao diện dùng chung.
+- `src/features/` chia theo màn hình. Giữ trạng thái riêng trong tính năng sở hữu nó.
+- `src/components/` chứa thành phần giao diện dùng chung. `src/styles/` chứa Tailwind và biến thiết kế sáng/tối. `src/assets/` chứa tài nguyên được đóng gói khi build.
+- `src/storage/` phụ trách ranh giới lưu trữ trình duyệt. Kiểm tra dữ liệu đọc từ bên ngoài bằng Zod và xử lý lỗi truy cập bộ nhớ cục bộ.
+- Đặt JSON chuẩn trong `data/` và schema trong `src/domain/`. Từ cá nhân và tiến độ dùng các bộ lưu cục bộ riêng. Xem [lược đồ dữ liệu](docs/DATA_SCHEMA.md).
+
+## Quy ước
+
+- Dùng React, TypeScript strict, Vite, Tailwind CSS, React Router, Lucide React, Zod và Vitest. Ưu tiên API trình duyệt và thành phần có sẵn khi đáp ứng yêu cầu.
+- JSX dùng HTML ngữ nghĩa, nhãn tiếng Việt, điều khiển có thể dùng bằng bàn phím, trạng thái focus rõ ràng và `lang="ja"` cho nội dung tiếng Nhật. Giữ giao diện dùng được trên desktop và mobile.
+- Giữ một cấu hình điều hướng dùng chung và duy trì hash routing để hỗ trợ hosting tĩnh.
+- Tách schema và logic thuần khỏi thành phần trình bày. Đặt kiểm thử Vitest cạnh mô-đun cần kiểm tra.
+- Giữ nguyên ID từ vựng khi cập nhật dữ liệu chuẩn. Trường đọc chưa xác minh để trống, kể cả âm Hán Việt khi không áp dụng.
+
+## Lệnh
+
+- `nvm use` chọn Node.js 24. `npm ci` cài phiên bản được khóa.
+- `npm run dev` chạy Vite tại máy. `npm run build` tạo `dist/`. `npm run preview` xem bản build.
+- Chạy `npm run lint`, `npm run typecheck`, `npm run validate:data`, `npm test` và `npm run build` trước khi bàn giao.
+
+## Ràng buộc
+
+MVP là ứng dụng frontend tĩnh, dùng JSON chuẩn và `localStorage`. Phần tích hợp AI tương lai đi qua thay đổi JSON được kiểm tra trong GitHub. Backend, cơ sở dữ liệu máy chủ, xác thực, API trả phí, API key phía trình duyệt và MCP tùy chỉnh nằm ngoài phạm vi. Chỉ commit, push hoặc triển khai khi người dùng cho phép.
+
+Giữ `tango/Giới thiệu các team/` chỉ đọc. Không đưa cây `tango/` vào Git, import nó vào ứng dụng hoặc đặt bản sao trong thư mục tài nguyên đóng gói. Dùng mục từ đã duyệt hoặc tự soạn khi chỉnh sửa `data/`.

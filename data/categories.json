@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "departments": [
+    { "id": "ems", "nameVi": "EMS" },
+    { "id": "fudosan", "nameVi": "Fudosan" },
+    { "id": "kobai", "nameVi": "Kobai" },
+    { "id": "koji", "nameVi": "Koji" },
+    { "id": "om", "nameVi": "OM" },
+    { "id": "ppa", "nameVi": "PPA" },
+    { "id": "pps", "nameVi": "PPS" },
+    { "id": "sekkei", "nameVi": "Sekkei" },
+    { "id": "shinsei", "nameVi": "Shinsei" }
+  ],
+  "topics": [
+    { "id": "workplace-communication", "nameVi": "Giao tiếp công sở" },
+    { "id": "meetings", "nameVi": "Họp" },
+    { "id": "training", "nameVi": "Đào tạo" },
+    { "id": "business", "nameVi": "Nghiệp vụ" },
+    { "id": "engineering", "nameVi": "Kỹ thuật" }
+  ]
+}
