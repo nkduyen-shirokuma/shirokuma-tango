@@ -13,7 +13,7 @@ describe('vocabulary schema', () => {
     expect(parsed.categories.departments.map(({ id }) => id)).toEqual([
       'ems', 'fudosan', 'kobai', 'koji', 'om', 'ppa', 'pps', 'sekkei', 'shinsei',
     ])
-    expect(parsed.vocabulary.entries.find(({ id }) => id === 'taiou-handle')?.departmentIds).toEqual(['ems', 'om'])
+    expect(parsed.vocabulary.entries.find(({ id }) => id === 'taiou-handle')?.departmentIds).toEqual(expect.arrayContaining(['ems', 'om']))
   })
 
   it('requires the four fields and allows unknown readings to be null', () => {

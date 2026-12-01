@@ -1,15 +1,21 @@
+import { lazy, Suspense } from 'react'
 import { HashRouter, Link, Route, Routes } from 'react-router'
 import { EmptyState } from '../components/EmptyState'
 import { PageHeading } from '../components/PageHeading'
 import { DashboardPage } from '../features/dashboard/DashboardPage'
-import { DepartmentsPage } from '../features/departments/DepartmentsPage'
 import { FlashcardsPage } from '../features/flashcards/FlashcardsPage'
-import { LibraryPage } from '../features/library/LibraryPage'
 import { SettingsPage } from '../features/settings/SettingsPage'
 import { AppLayout } from './AppLayout'
 import { pages } from './routes'
 import { useFuriganaPreference } from './useFuriganaPreference'
 import { useTheme } from './useTheme'
+
+const LibraryPage = lazy(() =>
+  import('../features/library/LibraryPage').then(({ LibraryPage }) => ({ default: LibraryPage })),
+)
+const DepartmentsPage = lazy(() =>
+  import('../features/departments/DepartmentsPage').then(({ DepartmentsPage }) => ({ default: DepartmentsPage })),
+)
 
 const plannedPages = [
   { ...pages.review, title: 'Chưa có buổi ôn tập', description: 'Các từ cần ôn sẽ xuất hiện ở đây khi có tiến độ học.' },
@@ -27,8 +33,16 @@ export function App() {
       <Routes>
         <Route element={<AppLayout theme={theme} onThemeChange={changeTheme} hasSaveError={hasSaveError} />}>
           <Route index element={<DashboardPage />} />
-          <Route path={pages.library.path} element={<LibraryPage showFurigana={showFurigana} />} />
-          <Route path={pages.departments.path} element={<DepartmentsPage />} />
+          <Route path={pages.library.path} element={
+            <Suspense fallback={<p role="status">Đang tải từ vựng…</p>}>
+              <LibraryPage showFurigana={showFurigana} />
+            </Suspense>
+          } />
+          <Route path={pages.departments.path} element={
+            <Suspense fallback={<p role="status">Đang tải danh mục…</p>}>
+              <DepartmentsPage />
+            </Suspense>
+          } />
           <Route path={pages.flashcards.path} element={<FlashcardsPage />} />
           {plannedPages.map(({ path, label, icon, title, description }) => (
             <Route

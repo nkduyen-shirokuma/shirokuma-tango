@@ -9,16 +9,17 @@
 - Định nghĩa schema phiên bản 1, chín phòng ban và năm chủ đề. Dùng bốn từ tự soạn để kiểm tra nhiều phòng ban, chú âm và âm Hán Việt có thể để trống.
 - Đặt ranh giới riêng cho dữ liệu chuẩn, dữ liệu cá nhân, tiến độ và tùy chọn. Tạo lệnh kiểm tra dữ liệu và giữ tài liệu đào tạo trong thư mục cục bộ được loại trừ.
 
-## Phase 2 · Tra cứu và nội dung đã duyệt
+## Phase 2 · Nội dung đã duyệt và tra cứu theo danh mục
 
-- Hoàn thiện tìm kiếm theo chữ Nhật, hiragana, âm Hán Việt và nghĩa tiếng Việt, cùng bộ lọc phòng ban, chủ đề và nhãn.
-- Hiển thị thông tin bổ sung trong chi tiết thẻ và thêm phát âm trên trình duyệt.
-- Lấy một tập nội dung học đã được duyệt và biên tập, xác minh cách đọc và nghĩa trước khi nhập. Giữ mọi tài liệu nội bộ trong thư mục nguồn cục bộ.
+- Hoàn thành phân tích nguồn, trích xuất, QA và tích hợp mục đã duyệt. Bộ đóng gói có 335 từ, 9 phòng ban và 10 chủ đề. Mục chờ duyệt và tài liệu nội bộ được giữ cục bộ.
+- Thư viện lọc kết hợp theo phòng ban và chủ đề, hiển thị số từ và mở thêm từng nhóm 24 thẻ. Trang Phòng ban dẫn trực tiếp đến danh sách tương ứng và hiển thị số từ chuẩn.
+- Thẻ hiển thị chữ Nhật, hiragana theo tùy chọn furigana toàn cục, âm Hán Việt, nghĩa tiếng Việt và ví dụ nếu có. App xử lý trường hợp bộ chuẩn rỗng hoặc sai schema. ID cũ và schema LocalStorage được giữ.
 
 ## Phase 3 · Quản lý dữ liệu
 
 - Kích hoạt thêm, sửa, xóa từ cá nhân và quản lý danh mục.
 - Thêm xem trước khi nhập JSON, xuất, sao lưu, khôi phục và xử lý xung đột khi dữ liệu chuẩn thay đổi.
+- Phần tra cứu còn trong phạm vi MVP gồm tìm theo chữ Nhật, hiragana, âm Hán Việt và nghĩa tiếng Việt, lọc nhãn, chi tiết thẻ và phát âm trên trình duyệt.
 
 ## Phase 4 · Ôn tập và nghiệm thu
 

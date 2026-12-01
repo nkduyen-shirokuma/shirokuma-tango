@@ -2,7 +2,9 @@
 
 Shirokuma Tango (`shirokuma-tango`) là sổ tay học từ vựng tiếng Nhật cho công việc, dành cho người học nói tiếng Việt. Dự án hướng đến các tình huống như họp, đào tạo, kỹ thuật phần mềm và giao tiếp hằng ngày tại công ty.
 
-Phase 1 có tám mục điều hướng, bộ từ mẫu công sở tự soạn, danh mục chín phòng ban và năm chủ đề. Tùy chọn sáng/tối và hiện furigana được lưu trong trình duyệt. Các trang Thẻ ghi nhớ, Ôn tập, Thêm từ và Thống kê đã có khung giao diện.
+Hết Phase 2, ứng dụng có **335 từ vựng chuẩn, 9 phòng ban và 10 chủ đề**. Thư viện hiển thị chữ Nhật, cách đọc hiragana, âm Hán Việt và nghĩa tiếng Việt. Có thể kết hợp bộ lọc phòng ban và chủ đề hoặc mở thẳng bộ từ từ trang Phòng ban. Ứng dụng tải bộ từ khi mở Thư viện hoặc Phòng ban. Thư viện hiển thị 24 thẻ đầu tiên trong mỗi bộ và hiện thêm thẻ theo yêu cầu.
+
+Ứng dụng giữ tám mục điều hướng và lưu tùy chọn sáng/tối, furigana trong trình duyệt. Các trang Thẻ ghi nhớ, Ôn tập, Thêm từ và Thống kê đang ở mức khung.
 
 ## Chạy tại máy
 
@@ -32,7 +34,9 @@ Mở [localhost:5173](http://localhost:5173). Nếu cổng đang được sử d
 
 ## Dữ liệu và tài liệu
 
-JSON đóng gói nằm trong `data/`. Từ cá nhân, tiến độ và tùy chọn có vùng lưu riêng trong trình duyệt. Giữ `tango/Giới thiệu các team/` làm nguồn cục bộ chỉ đọc. Git và Vite có cấu hình loại trừ `tango/` và `private-data/`.
+JSON đóng gói nằm trong `data/` và chỉ chứa mục đã duyệt hoặc tự soạn. Cả bốn ID Phase 1 được giữ để duy trì liên kết với tiến độ học. Từ cá nhân, tiến độ và tùy chọn có vùng lưu riêng trong trình duyệt. Khi bộ từ chuẩn rỗng hoặc sai schema, Thư viện báo trạng thái và vẫn hiển thị từ cá nhân hợp lệ nếu có.
+
+Giữ `tango/` làm nguồn cục bộ chỉ đọc. Mục chờ duyệt và chứng cứ đối chiếu nằm trong `private-data/`. Git và Vite loại trừ cả hai thư mục.
 
 - [Lộ trình](docs/ROADMAP.md) và [kế hoạch đã duyệt](docs/implementation-plan.md)
 - [Lược đồ dữ liệu](docs/DATA_SCHEMA.md) và [quy trình AI qua GitHub](docs/AI_INTEGRATION.md)

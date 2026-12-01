@@ -29,3 +29,9 @@
 MVP là ứng dụng frontend tĩnh, dùng JSON chuẩn và `localStorage`. Phần tích hợp AI tương lai đi qua thay đổi JSON được kiểm tra trong GitHub. Backend, cơ sở dữ liệu máy chủ, xác thực, API trả phí, API key phía trình duyệt và MCP tùy chỉnh nằm ngoài phạm vi. Chỉ commit, push hoặc triển khai khi người dùng cho phép.
 
 Giữ `tango/Giới thiệu các team/` chỉ đọc. Không đưa cây `tango/` vào Git, import nó vào ứng dụng hoặc đặt bản sao trong thư mục tài nguyên đóng gói. Dùng mục từ đã duyệt hoặc tự soạn khi chỉnh sửa `data/`.
+
+## Mốc Phase 2
+
+- Bộ đóng gói có 335 mục chuẩn, 9 phòng ban và 10 chủ đề. Mỗi mục được đếm một lần trong từng danh mục được gắn. Giữ số đếm theo dữ liệu thực tế.
+- Thư viện dùng tham số `department` và `topic` trong đường dẫn hash. Giữ chức năng vào Thư viện từ trang Phòng ban, giới hạn số thẻ hiển thị ban đầu và trạng thái khi dữ liệu rỗng hoặc sai schema.
+- Giữ ID Phase 1, schema LocalStorage và tùy chọn furigana toàn cục. Các mục chờ duyệt và chứng cứ nguồn nằm trong `private-data/`.
