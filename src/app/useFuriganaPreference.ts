@@ -1,19 +1,12 @@
 import { useState } from 'react'
-import { preferencesStore } from '../storage/stores'
-
-function getInitialPreference() {
-  const saved = preferencesStore.read()
-  return saved.status === 'ok' ? saved.value.showFurigana : true
-}
+import { useWorkspace } from './workspaceContext'
 
 export function useFuriganaPreference() {
-  const [showFurigana, setShowFurigana] = useState(getInitialPreference)
-  const [hasFuriganaSaveError, setHasFuriganaSaveError] = useState(false)
-
-  function changeFurigana(nextValue: boolean) {
-    setShowFurigana(nextValue)
-    setHasFuriganaSaveError(!preferencesStore.write({ showFurigana: nextValue }))
+  const { snapshot, update } = useWorkspace()
+  const [unsaved, setUnsaved] = useState<boolean | null>(null)
+  function changeFurigana(showFurigana: boolean) {
+    const result = update((value) => ({ ...value, preferences: { ...value.preferences, showFurigana } }))
+    setUnsaved(result.ok ? null : showFurigana)
   }
-
-  return { showFurigana, changeFurigana, hasFuriganaSaveError }
+  return { showFurigana: unsaved ?? snapshot.value.preferences.showFurigana, changeFurigana, hasFuriganaSaveError: unsaved !== null }
 }

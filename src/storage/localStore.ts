@@ -1,5 +1,4 @@
 import { z } from 'zod'
-const storageSchemaVersion = 1
 
 type StorageAccess = Pick<Storage, 'getItem' | 'setItem'>
 type StoreRead<Value> =
@@ -10,6 +9,7 @@ export function createLocalStore<Value>(
   name: string,
   schema: z.ZodType<Value>,
   getStorage: () => StorageAccess = () => window.localStorage,
+  storageSchemaVersion = 1,
 ) {
   const key = `shirokuma-tango:${name}`
   const envelope = z.strictObject({ schemaVersion: z.literal(storageSchemaVersion), data: schema })

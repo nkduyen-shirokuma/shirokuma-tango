@@ -13,6 +13,7 @@
     "lint": "eslint . --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "schema:ai": "node scripts/export-ai-schema.mjs",
     "validate:data": "node scripts/validate-data.mjs"
   },
   "dependencies": {

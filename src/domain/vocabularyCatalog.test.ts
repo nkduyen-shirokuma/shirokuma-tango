@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { bundledVocabulary, loadBundledVocabulary } from './bundledVocabulary'
 import type { VocabularyEntry } from './vocabulary'
-import { countVocabularyCategories, filterVocabulary } from './vocabularyCatalog'
+import { countVocabularyCategories, filterVocabulary, normalizeVocabularySearch, searchVocabulary } from './vocabularyCatalog'
 
 const multiCategory: VocabularyEntry = {
   id: 'test-entry',
@@ -54,5 +54,27 @@ describe('vocabulary catalog', () => {
       vocabulary: empty,
       categories: { schemaVersion: 1, departments: [], topics: [] },
     })
+  })
+})
+
+describe('learning search', () => {
+  it('normalizes Vietnamese accents, đ, width and kana without stripping Japanese voice marks', () => {
+    expect(normalizeVocabularySearch('  ĐỐI  ỨNG  ')).toBe('doi ung')
+    expect(normalizeVocabularySearch('ＡＩ ヒラガナ ｶﾞ')).toBe('ai ひらがな が')
+    expect(normalizeVocabularySearch('が')).not.toBe(normalizeVocabularySearch('か'))
+  })
+
+  it('searches across the four fields and combines every active filter', () => {
+    const entry = { ...multiCategory, term: '対応', reading: 'たいおう', sinoVietnamese: 'Đối ứng',
+      meaningVi: 'Xử lý yêu cầu', difficulty: 'basic', priority: 'high' } as const
+    const entries = [entry, uncategorized]
+    const filters = { department: 'om', topic: 'business', difficulty: 'basic', priority: 'high',
+      status: 'learning', favorites: true, query: '対応 たいおう doi ung XU LY' }
+    const saved = { [entry.id]: { status: 'learning', favorite: true } } as const
+    expect(searchVocabulary(entries, filters, saved)).toEqual([entry])
+    expect(searchVocabulary(entries, { ...filters, priority: 'low' }, saved)).toEqual([])
+    expect(searchVocabulary(entries, { ...filters, status: 'new' }, {})).toEqual([])
+    expect(searchVocabulary(entries, { department: '', topic: '', query: 'メモ', status: 'new' }, saved))
+      .toEqual([uncategorized])
   })
 })

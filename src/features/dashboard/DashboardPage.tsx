@@ -1,10 +1,17 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
+import { useWorkspace } from '../../app/workspaceContext'
+import { useCurrentTime } from '../../app/useCurrentTime'
+import { dailyCompleted } from '../../domain/scheduling'
 import { pages } from '../../app/routes'
 import { NavigationCard } from '../../components/NavigationCard'
 
 export function DashboardPage() {
   const { library, flashcards } = pages
+  const { snapshot } = useWorkspace()
+  const now = useCurrentTime()
+  const { goals } = snapshot.value
+  const completed = dailyCompleted(snapshot.value, now)
 
   return (
     <>
@@ -16,6 +23,17 @@ export function DashboardPage() {
             Mở thư viện <ArrowRight aria-hidden="true" size={18} />
           </Link>
         </div>
+      </section>
+
+      <section className="surface workspace-panel daily-goals">
+        <h2 className="section-title">Mục tiêu hôm nay</h2>
+        <div className="workspace-fields">
+          <label>Từ mới · {completed.newWords}/{goals.newWords}
+            <progress value={Math.min(completed.newWords, goals.newWords)} max={Math.max(1, goals.newWords)} /></label>
+          <label>Lượt ôn · {completed.reviews}/{goals.reviews}
+            <progress value={Math.min(completed.reviews, goals.reviews)} max={Math.max(1, goals.reviews)} /></label>
+        </div>
+        <Link className="secondary-action" to={pages.review.path}>Mở Ôn tập</Link>
       </section>
 
       <section className="dashboard-links" aria-labelledby="learning-title">

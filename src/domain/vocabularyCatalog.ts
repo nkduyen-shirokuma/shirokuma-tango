@@ -1,4 +1,7 @@
-import type { VocabularyEntry } from './vocabulary'
+import { normalizeVocabularySearch } from './vocabularyIdentity'
+export { normalizeVocabularySearch } from './vocabularyIdentity'
+import { getLearningStatus } from './learning'
+import type { LearningProgress, VocabularyEntry } from './vocabulary'
 
 export function filterVocabulary(entries: VocabularyEntry[], department: string, topic: string) {
   return entries.filter((entry) =>
@@ -17,4 +20,28 @@ export function countVocabularyCategories(entries: VocabularyEntry[]) {
   }
 
   return { departments, topics }
+}
+
+export interface LearningFilters {
+  department: string
+  topic: string
+  query?: string
+  difficulty?: string
+  priority?: string
+  status?: string
+  favorites?: boolean
+}
+
+export function searchVocabulary(entries: VocabularyEntry[], filters: LearningFilters, progress: LearningProgress) {
+  const queries = normalizeVocabularySearch(filters.query ?? '').split(' ').filter(Boolean)
+  return filterVocabulary(entries, filters.department, filters.topic).filter((entry) => {
+    if (filters.difficulty && entry.difficulty !== filters.difficulty) return false
+    if (filters.priority && entry.priority !== filters.priority) return false
+    if (filters.status && getLearningStatus(progress, entry.id) !== filters.status) return false
+    if (filters.favorites && !progress[entry.id]?.favorite) return false
+    if (queries.length === 0) return true
+    const fields = [entry.term, entry.reading, entry.sinoVietnamese, entry.meaningVi, ...(entry.additionalMeaningsVi ?? [])]
+      .map((field) => normalizeVocabularySearch(field ?? ''))
+    return queries.every((query) => fields.some((field) => field.includes(query)))
+  })
 }

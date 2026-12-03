@@ -1,31 +1,17 @@
 import { useLayoutEffect, useState } from 'react'
-import { readTheme, saveTheme, type Theme } from '../storage/theme'
-
-function getInitialTheme(): Theme {
-  try {
-    return readTheme(window.localStorage)
-  } catch {
-    return 'light'
-  }
-}
+import type { Theme } from '../storage/theme'
+import { useWorkspace } from './workspaceContext'
 
 export function useTheme() {
-  const [theme, setTheme] = useState(getInitialTheme)
-  const [hasSaveError, setHasSaveError] = useState(false)
+  const { snapshot, update } = useWorkspace()
+  const [unsaved, setUnsaved] = useState<Theme | null>(null)
+  const theme = unsaved ?? snapshot.value.preferences.theme
 
-  useLayoutEffect(() => {
-    document.documentElement.dataset.theme = theme
-  }, [theme])
+  useLayoutEffect(() => { document.documentElement.dataset.theme = theme }, [theme])
 
-  function changeTheme(nextTheme: Theme) {
-    setTheme(nextTheme)
-
-    try {
-      setHasSaveError(!saveTheme(window.localStorage, nextTheme))
-    } catch {
-      setHasSaveError(true)
-    }
+  function changeTheme(theme: Theme) {
+    const result = update((value) => ({ ...value, preferences: { ...value.preferences, theme } }))
+    setUnsaved(result.ok ? null : theme)
   }
-
-  return { theme, changeTheme, hasSaveError }
+  return { theme, changeTheme, hasSaveError: unsaved !== null }
 }

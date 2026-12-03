@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "batch": {
+    "id": "goi-tu-vung-vi-du",
+    "provider": "chatgpt",
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "sourceType": "synthetic"
+  },
+  "entries": [
+    {
+      "id": "user-kakunin-jikou",
+      "term": "確認事項",
+      "reading": "かくにんじこう",
+      "sinoVietnamese": "Xác nhận sự hạng",
+      "meaningVi": "Những điểm cần xác nhận",
+      "examples": [
+        { "ja": "会議の前に確認事項をまとめます。", "vi": "Tôi tổng hợp những điểm cần xác nhận trước cuộc họp." }
+      ],
+      "sourceRefs": [{ "kind": "sample", "label": "Ví dụ tự soạn" }]
+    }
+  ]
+}

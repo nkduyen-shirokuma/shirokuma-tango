@@ -17,7 +17,7 @@ export function AppLayout({ theme, onThemeChange, hasSaveError }: AppLayoutProps
   const main = useRef<HTMLElement>(null)
 
   useEffect(() => {
-    const title = navigation.find((page) => page.path === pathname)?.label ?? 'Không tìm thấy trang'
+    const title = Object.values(pages).find((page) => page.path === pathname)?.label ?? 'Không tìm thấy trang'
     document.title = `${title} | Shirokuma Tango`
 
     if (previousPath.current !== pathname) {

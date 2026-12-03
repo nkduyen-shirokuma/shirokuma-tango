@@ -607,3 +607,477 @@ button {
     margin-top: 1.65rem;
   }
 }
+
+.learning-filter-panel {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+}
+
+.learning-filter-panel .section-title {
+  margin-bottom: 0;
+}
+
+.vocabulary-search {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.vocabulary-search input {
+  min-width: 0;
+  min-height: 2.75rem;
+  padding-inline: 0.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.vocabulary-search input::placeholder {
+  color: var(--muted);
+}
+
+.extra-filters summary {
+  width: fit-content;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.extra-filters .vocabulary-filters {
+  margin-top: 0.65rem;
+}
+
+.library-toolbar,
+.learning-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.library-toolbar {
+  justify-content: space-between;
+  margin-block: 0.8rem;
+}
+
+.library-toolbar .vocabulary-count {
+  margin: 0;
+}
+
+.learning-check {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.learning-check input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--accent);
+}
+
+.secondary-action {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 650;
+}
+
+.secondary-action:hover:not(:disabled),
+.secondary-action[aria-pressed="true"],
+.favorite-button[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.vocabulary-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.favorite-button {
+  display: grid;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  color: var(--accent);
+}
+
+.full-reading {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: clamp(0.86rem, 2vw, 1rem);
+  font-weight: 550;
+}
+
+.learning-note {
+  color: var(--muted);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
+.vocabulary-card > .learning-note {
+  margin-bottom: 0.5rem;
+}
+
+.vocabulary-examples h4 {
+  margin-top: 0.65rem;
+  font-weight: 675;
+}
+
+.pronunciation-controls {
+  margin-block: 0.65rem;
+}
+
+.pronunciation-controls .learning-note {
+  margin-top: 0.35rem;
+}
+
+.vocabulary-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+}
+
+.vocabulary-list .vocabulary-card {
+  padding: 0.8rem 1rem;
+}
+
+.vocabulary-list .vocabulary-term {
+  font-size: 1.4rem;
+}
+
+.vocabulary-list .vocabulary-meanings {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  margin-block: 0.45rem;
+}
+
+.flashcard-setup,
+.flashcard-summary,
+.flashcard-session {
+  max-width: 48rem;
+}
+
+.flashcard-progress {
+  margin-bottom: 0.85rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.flashcard-progress progress {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 0.7rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  accent-color: var(--accent);
+}
+
+.flashcard-progress progress::-webkit-progress-bar {
+  background: var(--accent-soft);
+}
+
+.flashcard-progress progress::-webkit-progress-value {
+  background: var(--accent);
+}
+
+.flashcard-progress progress::-moz-progress-bar {
+  background: var(--accent);
+}
+
+.flashcard {
+  display: grid;
+  min-height: 11rem;
+  align-content: center;
+  gap: 0.35rem;
+  padding: clamp(1rem, 5vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.flashcard-meaning {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 700;
+}
+
+.flashcard-answer {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.65rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.flashcard-actions,
+.grade-actions {
+  margin-top: 0.85rem;
+}
+
+.grade-actions kbd {
+  padding-inline: 0.2rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.grade-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6rem, 1fr));
+  gap: 0.65rem;
+}
+
+.grade-summary div {
+  padding: 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+}
+
+.grade-summary dd {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.inline-link {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+@media (max-width: 767px) {
+  .learning-filter-panel .vocabulary-filters label {
+    flex-basis: min(100%, 9rem);
+  }
+
+  .grade-actions > button {
+    flex: 1 0 40%;
+  }
+}
+
+.workspace-panel {
+  display: grid;
+  gap: 0.85rem;
+  margin-block: 1rem;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  min-width: 0;
+}
+
+.workspace-panel .section-title {
+  margin-bottom: 0;
+}
+
+.workspace-fields,
+.workspace-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.8rem;
+  align-items: start;
+}
+
+.workspace-panel label:not(.learning-check) {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  font-weight: 650;
+  font-size: 0.9rem;
+}
+
+.workspace-panel input:not([type="checkbox"], [type="radio"]),
+.workspace-panel textarea,
+.workspace-panel select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.65rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.65rem;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.workspace-panel textarea {
+  resize: vertical;
+}
+
+.workspace-panel [type="file"]::file-selector-button {
+  color: var(--text);
+  background: var(--accent-soft);
+  padding: 0.18rem 0.5rem;
+  border-radius: 0.35rem;
+  margin-inline-end: 0.55rem;
+}
+
+.workspace-panel > .secondary-action,
+.workspace-panel form > .secondary-action {
+  justify-self: start;
+}
+
+.workspace-details > summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.workspace-details[open] > .workspace-fields {
+  margin-top: 0.75rem;
+}
+
+.workspace-items {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.workspace-items li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 0.8rem;
+  padding-block: 0.4rem;
+  border-bottom: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+
+.transfer-preview {
+  max-height: 20rem;
+  overflow: auto;
+  padding: 0.2rem 0.3rem;
+}
+
+.transfer-message {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.stat-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+
+.review-overview {
+  margin-bottom: 1rem;
+}
+
+.history-bars {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.history-bars li {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr) 2.6rem;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.history-bars meter,
+.daily-goals progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.history-bars meter,
+.daily-goals progress {
+  appearance: none;
+  height: 0.65rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--accent-soft);
+}
+
+.history-bars meter::-webkit-meter-bar {
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent-soft);
+}
+
+.history-bars meter::-webkit-meter-optimum-value {
+  background: var(--accent);
+}
+
+.history-bars meter::-moz-meter-bar {
+  background: var(--accent);
+}
+
+.daily-goals progress::-webkit-progress-bar {
+  background: var(--accent-soft);
+}
+
+.daily-goals progress::-webkit-progress-value {
+  background: var(--accent);
+}
+
+.daily-goals progress::-moz-progress-bar {
+  background: var(--accent);
+}
+
+.ai-form,
+.ai-row,
+.ai-comparison {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.ai-batch[open] > summary {
+  margin-bottom: 0.7rem;
+}
+
+.ai-row {
+  border-top: 1px solid var(--border);
+  padding-block: 0.85rem;
+  min-width: 0;
+}
+
+.ai-row h3 {
+  font-weight: 700;
+}
+
+.ai-entry {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.45rem;
+}
+
+.ai-entry dt {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.ai-entry dd {
+  overflow-wrap: anywhere;
+}
+
+.ai-row pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0.55rem;
+  background: var(--accent-soft);
+  border-radius: 0.4rem;
+  font-size: 0.82rem;
+}

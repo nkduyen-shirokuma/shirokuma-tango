@@ -3,7 +3,8 @@ import { z } from 'zod'
 export const schemaVersion = 1
 
 const text = z.string().trim().min(1)
-const id = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+export const vocabularyIdSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+const id = vocabularyIdSchema
 const isPersonalId = (value: string) => value.startsWith('user-')
 const reading = text.regex(/^(?=.*\p{Script=Hiragana})[\p{Script=Hiragana}\u3099\u309aー・、。！？ \u3000]+$/u, 'Cách đọc phải bằng hiragana.')
 const reviewStatusSchema = z.enum(['new', 'learning', 'mastered'])
@@ -20,7 +21,7 @@ function uniqueIds<Input>(items: Input[], keyOf: (item: Input) => string) {
 
 const idList = z.array(id).refine((items) => new Set(items).size === items.length, 'ID tham chiếu bị trùng.')
 
-export const vocabularyEntrySchema = z.strictObject({
+const vocabularyFieldsSchema = z.strictObject({
   id,
   term: text.regex(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}]/u, 'Cần có chữ tiếng Nhật.'),
   reading: reading.nullable(),
@@ -31,7 +32,9 @@ export const vocabularyEntrySchema = z.strictObject({
   examples: z.array(z.strictObject({ ja: text, vi: text })).optional(),
   synonyms: z.array(text).optional(),
   antonyms: z.array(text).optional(),
+  relatedExpressions: z.array(text).optional(),
   usageNotes: text.optional(),
+  personalNotes: text.optional(),
   departmentIds: idList.optional(),
   topicIds: idList.optional(),
   tags: z.array(text).optional(),
@@ -42,7 +45,9 @@ export const vocabularyEntrySchema = z.strictObject({
     label: text,
     locator: text.optional(),
   })).optional(),
-}).refine(({ term, sinoVietnamese }) => sinoVietnamese === null || /\p{Script=Han}/u.test(term), {
+})
+
+export const vocabularyEntrySchema = vocabularyFieldsSchema.refine(({ term, sinoVietnamese }) => sinoVietnamese === null || /\p{Script=Han}/u.test(term), {
   path: ['sinoVietnamese'],
   message: 'Từ không có chữ Hán phải để âm Hán Việt là null.',
 })
@@ -53,7 +58,7 @@ export type ReviewStatus = z.infer<typeof reviewStatusSchema>
 /** Dữ liệu trình bày kết hợp mục từ với trạng thái cá nhân khi có. */
 export type VocabularyLearningRecord = VocabularyEntry & { reviewStatus?: ReviewStatus }
 
-const catalogEntrySchema = z.strictObject({ id, nameVi: text, nameJa: text.optional() })
+export const catalogEntrySchema = z.strictObject({ id, nameVi: text, nameJa: text.optional() })
 export type CatalogEntry = z.infer<typeof catalogEntrySchema>
 
 export const catalogSchema = z.strictObject({
@@ -113,6 +118,10 @@ export const bundledVocabularySchema = z.strictObject({
       })
     }
 
+    if (entry.personalNotes) {
+      context.addIssue({ code: 'custom', path: ['vocabulary', 'entries', index, 'personalNotes'],
+        message: 'Ghi chú cá nhân chỉ dùng cục bộ.' })
+    }
     entry.sourceRefs?.forEach((source, sourceIndex) => {
       if (source.kind === 'personal') {
         context.addIssue({
@@ -132,3 +141,44 @@ export const learningProgressSchema = z.record(id, z.strictObject({
 }))
 
 export type LearningProgress = z.infer<typeof learningProgressSchema>
+
+
+export const aiBatchLimit = 200
+export const vocabularyProviders = ['chatgpt', 'claude', 'dot', 'codex', 'other'] as const
+export const aiProviderSchema = z.enum(vocabularyProviders)
+export const aiBatchMetadataSchema = z.strictObject({
+  id, createdAt: z.iso.datetime(), provider: aiProviderSchema,
+  sourceType: z.enum(['public', 'authorized', 'synthetic', 'topic']),
+  sourceDescription: text.max(240).optional(),
+  uncertainIds: z.array(id).max(aiBatchLimit).optional(),
+})
+const correctionFields = vocabularyFieldsSchema.pick({
+  term: true, reading: true, sinoVietnamese: true, meaningVi: true, examples: true, usageNotes: true,
+  synonyms: true, antonyms: true, departmentIds: true, topicIds: true,
+}).partial()
+export const aiCorrectionSchema = z.strictObject({
+  targetId: id, changes: correctionFields.refine((changes) => Object.keys(changes).length > 0, 'Cần ít nhất một trường sửa.'),
+})
+
+export const vocabularyExchangeHeader = {
+  schemaVersion: z.literal(schemaVersion),
+  topics: z.array(catalogEntrySchema).optional(),
+}
+export const aiExchangeSchema = z.strictObject({
+  ...vocabularyExchangeHeader,
+  topics: vocabularyExchangeHeader.topics.unwrap().max(aiBatchLimit).optional(),
+  batch: aiBatchMetadataSchema.optional(),
+  entries: z.array(vocabularyEntrySchema).max(aiBatchLimit),
+  corrections: z.array(aiCorrectionSchema).max(aiBatchLimit).optional(),
+}).superRefine(({ entries, corrections }, context) => {
+  const total = entries.length + (corrections?.length ?? 0)
+  if (total < 1 || total > aiBatchLimit) {
+    context.addIssue({ code: 'custom', message: `Một lô cần từ 1 đến ${aiBatchLimit} đề xuất.` })
+  }
+})
+
+export type AiProvider = z.infer<typeof aiProviderSchema>
+export type AiCorrection = z.infer<typeof aiCorrectionSchema>
+export type AiBatchMetadata = z.infer<typeof aiBatchMetadataSchema>
+
+export const aiJsonSchema = () => z.toJSONSchema(aiExchangeSchema, { io: 'input', target: 'draft-2020-12' })
