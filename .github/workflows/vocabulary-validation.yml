@@ -1,0 +1,36 @@
+name: Validate vocabulary
+
+on:
+  pull_request:
+    paths:
+      - 'data/**'
+      - 'tango/**'
+      - 'private-data/**'
+      - '.gitignore'
+      - 'src/domain/**'
+      - 'src/features/ai/**'
+      - 'scripts/**'
+      - 'docs/ai-*.json'
+      - 'package*.json'
+      - '.github/workflows/vocabulary-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate-vocabulary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Check source exclusions
+        run: test -z "$(git ls-files -- tango private-data)"
+      - run: npm ci
+      - run: npm run validate:data
+      - run: npm test

@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "departments": [
+    {
+      "id": "ems",
+      "nameVi": "EMS",
+      "nameJa": "EMS開発チーム"
+    },
+    {
+      "id": "fudosan",
+      "nameVi": "Fudosan",
+      "nameJa": "蓄電池不動産チーム"
+    },
+    {
+      "id": "kobai",
+      "nameVi": "Kobai",
+      "nameJa": "購買チーム"
+    },
+    {
+      "id": "koji",
+      "nameVi": "Koji",
+      "nameJa": "工事チーム"
+    },
+    {
+      "id": "om",
+      "nameVi": "OM",
+      "nameJa": "OMチーム"
+    },
+    {
+      "id": "ppa",
+      "nameVi": "PPA",
+      "nameJa": "PPAチーム"
+    },
+    {
+      "id": "pps",
+      "nameVi": "PPS",
+      "nameJa": "PPSチーム"
+    },
+    {
+      "id": "sekkei",
+      "nameVi": "Sekkei",
+      "nameJa": "設計チーム"
+    },
+    {
+      "id": "shinsei",
+      "nameVi": "Shinsei",
+      "nameJa": "申請チーム"
+    }
+  ],
+  "topics": [
+    {
+      "id": "workplace-communication",
+      "nameVi": "Giao tiếp công sở"
+    },
+    {
+      "id": "meetings",
+      "nameVi": "Họp"
+    },
+    {
+      "id": "training",
+      "nameVi": "Đào tạo"
+    },
+    {
+      "id": "business",
+      "nameVi": "Nghiệp vụ"
+    },
+    {
+      "id": "engineering",
+      "nameVi": "Kỹ thuật"
+    },
+    {
+      "id": "it-ai-development",
+      "nameVi": "Phát triển IT và AI",
+      "nameJa": "IT・AI開発"
+    },
+    {
+      "id": "progress-management",
+      "nameVi": "Quản lý tiến độ",
+      "nameJa": "進捗管理"
+    },
+    {
+      "id": "internal-procedures",
+      "nameVi": "Thủ tục nội bộ",
+      "nameJa": "社内手続き"
+    },
+    {
+      "id": "keigo",
+      "nameVi": "Kính ngữ",
+      "nameJa": "敬語"
+    },
+    {
+      "id": "energy-industry",
+      "nameVi": "Ngành năng lượng",
+      "nameJa": "エネルギー業界"
+    }
+  ]
+}
